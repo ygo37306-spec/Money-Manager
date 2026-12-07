@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2f5f8" />
+    <title>모아 — 나의 자산 관리</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="모아 홈">
+          <span class="brand-mark" aria-hidden="true">m</span>
+          <span>moa<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="nav-label">MENU</div>
+        <nav class="main-nav" aria-label="메인 메뉴">
+          <a class="nav-item active" href="#overview" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">◫</span> 대시보드
+          </a>
+          <a class="nav-item" href="#records">
+            <span class="nav-icon" aria-hidden="true">↗</span> 자산 기록
+          </a>
+          <a class="nav-item" href="#savings">
+            <span class="nav-icon" aria-hidden="true">▤</span> 나의 저금통
+          </a>
+          <a class="nav-item" href="#stocks">
+            <span class="nav-icon" aria-hidden="true">▥</span> 가상 주식
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-note">
+            <span class="note-icon" aria-hidden="true">✦</span>
+            <p>작은 기록이 모여<br /><strong>나만의 자산</strong>이 돼요.</p>
+            <span class="note-sparkle" aria-hidden="true">✳</span>
+          </div>
+          <div class="profile">
+            <div class="avatar" aria-hidden="true">나</div>
+            <div>
+              <strong>나의 공간</strong>
+              <span>나만 보는 자산 기록</span>
+            </div>
+            <span class="profile-more" aria-hidden="true">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div class="breadcrumb">나의 공간 <span>/</span> <strong>대시보드</strong></div>
+          <div class="topbar-actions">
+            <span class="today-date" id="today-date"></span>
+            <button class="icon-button" type="button" aria-label="알림">♧<i></i></button>
+            <div class="avatar top-avatar" aria-hidden="true">나</div>
+          </div>
+        </header>
+
+        <section class="welcome-row">
+          <div>
+            <p class="eyebrow">MY MONEY, MY WAY <span>✦</span></p>
+            <h1>안녕하세요, <span>나</span>님 <span class="wave">✋</span></h1>
+            <p class="welcome-copy">오늘도 나의 돈을 차근차근 모아봐요.</p>
+          </div>
+          <button class="button button-primary" type="button" data-open-record>
+            <span aria-hidden="true">＋</span> 기록 추가하기
+          </button>
+        </section>
+
+        <section class="overview-grid" aria-label="자산 요약">
+          <article class="balance-card">
+            <div class="balance-topline">
+              <div>
+                <span class="card-kicker">TOTAL ASSETS</span>
+                <h2>나의 총 자산</h2>
+              </div>
+              <span class="balance-icon" aria-hidden="true">₩</span>
+            </div>
+            <div class="balance-amount" id="total-assets">₩0</div>
+            <div class="balance-foot">
+              <span class="balance-caption"><span class="status-dot"></span> 기록한 수입에서 지출을 뺀 금액</span>
+              <span class="balance-illustration" aria-hidden="true">↗</span>
+            </div>
+            <div class="balance-decoration decoration-one" aria-hidden="true"></div>
+            <div class="balance-decoration decoration-two" aria-hidden="true"></div>
+          </article>
+
+          <article class="summary-card income-card">
+            <div class="summary-heading">
+              <span class="summary-icon income-icon" aria-hidden="true">↙</span>
+              <span class="card-kicker">TOTAL INCOME</span>
+            </div>
+            <h2>총 수입</h2>
+            <p class="summary-amount" id="total-income">₩0</p>
+            <p class="summary-foot">지금까지 기록한 수입</p>
+          </article>
+
+          <article class="summary-card expense-card">
+            <div class="summary-heading">
+              <span class="summary-icon expense-icon" aria-hidden="true">↗</span>
+              <span class="card-kicker">TOTAL SPENT</span>
+            </div>
+            <h2>총 지출</h2>
+            <p class="summary-amount" id="total-expenses">₩0</p>
+            <p class="summary-foot">지금까지 쓴 자산의 합계</p>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel records-panel" id="records">
+            <div class="panel-heading">
+              <div>
+                <p class="section-kicker">MONEY LOG</p>
+                <h2>최근 자산 기록 <span class="record-count" id="record-count">0</span></h2>
+              </div>
+              <div class="record-controls">
+                <label class="sr-only" for="record-filter">기록 종류 필터</label>
+                <select id="record-filter" class="filter-select">
+                  <option value="all">전체 기록</option>
+                  <option value="income">수입</option>
+                  <option value="expense">지출</option>
+                </select>
+                <button class="text-button" type="button" data-open-record>＋ 기록 추가</button>
+              </div>
+            </div>
+            <div class="records-list" id="records-list"></div>
+          </article>
+
+          <article class="panel savings-panel" id="savings">
+            <div class="panel-heading">
+              <div>
+                <p class="section-kicker">LITTLE BY LITTLE</p>
+                <h2>나의 저금통 <span class="record-count" id="jar-count">0</span></h2>
+              </div>
+              <button class="icon-add-button" type="button" data-open-jar aria-label="저금통 추가">＋</button>
+            </div>
+            <div class="savings-total">
+              <span>저금통에 모은 돈</span>
+              <strong id="total-savings">₩0</strong>
+            </div>
+            <div class="jars-list" id="jars-list"></div>
+            <button class="button button-soft full-button" type="button" data-open-jar>
+              <span aria-hidden="true">＋</span> 새 저금통 만들기
+            </button>
+          </article>
+        </section>
+
+        <section class="panel stocks-section" id="stocks">
+          <div class="panel-heading stocks-heading">
+            <div>
+              <p class="section-kicker">PAPER TRADING</p>
+              <h2>가상 주식 <span class="practice-badge">연습 모드</span></h2>
+            </div>
+            <span class="stock-disclaimer">실시간 시세가 아닌 모의투자용 예시 가격입니다.</span>
+          </div>
+          <div class="stock-summary" aria-label="가상 투자 요약">
+            <div class="stock-metric">
+              <span>가상 예수금</span>
+              <strong id="virtual-cash">₩10,000,000</strong>
+            </div>
+            <div class="stock-metric">
+              <span>보유 주식 평가액</span>
+              <strong id="stock-valuation">₩0</strong>
+            </div>
+            <div class="stock-metric portfolio-total">
+              <span>가상 총 평가자산</span>
+              <strong id="virtual-total">₩10,000,000</strong>
+            </div>
+          </div>
+          <div class="stocks-layout">
+            <div class="market-column">
+              <div class="subsection-heading">
+                <div><h3>종목 둘러보기</h3><span>가상 예시 가격으로 매수해 보세요</span></div>
+              </div>
+              <div class="market-grid" id="market-list"></div>
+            </div>
+            <div class="portfolio-column">
+              <div class="subsection-heading">
+                <div><h3>내 보유 주식 <span class="record-count" id="holding-count">0</span></h3><span>가상 계좌에서 관리돼요</span></div>
+              </div>
+              <div class="portfolio-list" id="portfolio-list"></div>
+              <div class="trade-history" id="trade-history"></div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <span>나의 자산, 나답게 모으기 <span class="footer-heart">♥</span></span>
+          <span>자산 기록과 모의투자 내역은 이 기기에 저장돼요</span>
+        </footer>
+      </main>
+    </div>
+
+    <dialog class="entry-dialog" id="entry-dialog" aria-labelledby="dialog-title">
+      <form id="entry-form" class="dialog-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="section-kicker" id="dialog-kicker">NEW RECORD</p>
+            <h2 id="dialog-title">자산 기록 추가</h2>
+          </div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="닫기">×</button>
+        </div>
+
+        <div class="form-section" id="record-fields">
+          <fieldset class="type-toggle">
+            <legend class="sr-only">기록 종류</legend>
+            <label><input type="radio" name="type" value="income" checked /><span>＋ 수입</span></label>
+            <label><input type="radio" name="type" value="expense" /><span>− 지출</span></label>
+          </fieldset>
+          <label class="field-label" for="record-title">무엇을 기록할까요?</label>
+          <input class="text-input" id="record-title" name="title" placeholder="예: 용돈, 점심 식사" maxlength="40" required />
+          <div class="field-row">
+            <div>
+              <label class="field-label" for="record-amount">금액</label>
+              <div class="amount-input-wrap"><span>₩</span><input class="text-input" id="record-amount" name="amount" type="number" min="1" step="1" placeholder="0" required /></div>
+            </div>
+            <div>
+              <label class="field-label" for="record-date">날짜</label>
+              <input class="text-input" id="record-date" name="date" type="date" required />
+            </div>
+          </div>
+          <label class="field-label" for="record-category">분류</label>
+          <select class="text-input" id="record-category" name="category">
+            <option value="용돈">용돈</option>
+            <option value="생활">생활</option>
+            <option value="식비">식비</option>
+            <option value="교통">교통</option>
+            <option value="쇼핑">쇼핑</option>
+            <option value="저축">저축</option>
+            <option value="기타">기타</option>
+          </select>
+        </div>
+
+        <div class="form-section hidden" id="jar-fields">
+          <label class="field-label" for="jar-name">저금통 이름</label>
+          <input class="text-input" id="jar-name" name="jarName" placeholder="예: 여행 자금" maxlength="24" />
+          <label class="field-label" for="jar-goal">목표 금액 <span class="optional">(선택)</span></label>
+          <div class="amount-input-wrap"><span>₩</span><input class="text-input" id="jar-goal" name="goal" type="number" min="0" step="1" placeholder="목표 없이 만들기" /></div>
+          <p class="form-hint">저금통에 돈을 넣거나 꺼내도 총자산에는 중복 계산되지 않아요.</p>
+        </div>
+
+        <div class="form-section hidden" id="contribution-fields">
+          <p class="contribution-note" id="contribution-note"></p>
+          <label class="field-label" for="contribution-amount">금액</label>
+          <div class="amount-input-wrap"><span>₩</span><input class="text-input" id="contribution-amount" name="contribution" type="number" min="1" step="1" placeholder="0" /></div>
+        </div>
+
+        <div class="form-section hidden" id="stock-fields">
+          <p class="stock-order-note" id="stock-order-note"></p>
+          <label class="field-label" for="stock-quantity">주문 수량</label>
+          <div class="amount-input-wrap"><input class="text-input" id="stock-quantity" name="quantity" type="number" min="1" step="1" value="1" /></div>
+          <p class="form-hint">가상 계좌로만 거래되며 실제 주식 주문은 발생하지 않아요.</p>
+        </div>
+
+        <div class="dialog-actions">
+          <button class="button button-cancel" type="button" data-close-dialog>취소</button>
+          <button class="button button-primary" id="submit-entry" type="submit">기록 저장</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
